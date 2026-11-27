@@ -1,0 +1,125 @@
+/* Styles for the gift customizer only. The gift itself uses style.css. */
+:root {
+  --blush: #FCE8EC;
+  --cream: #FFF4E8;
+  --rose: #E9B9C5;
+  --plum: #684B55;
+  --paper: #FFFCF8;
+  --display: "Cormorant Garamond", Georgia, serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  padding: 0 16px 48px;
+  background: linear-gradient(180deg, var(--blush), var(--cream)) fixed;
+  color: var(--plum);
+  font: 1rem/1.6 "Nunito", "Segoe UI", system-ui, sans-serif;
+}
+
+.top { max-width: 720px; margin: 0 auto; padding: 32px 0 12px; text-align: center; }
+.top h1 { margin: 0 0 8px; font: italic 600 clamp(2.3rem, 8vw, 3.4rem)/1.1 var(--display); }
+.load label { display: block; font-weight: 600; }
+
+.layout { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+
+fieldset {
+  min-width: 0;
+  margin: 0 0 22px;
+  padding: 20px 18px;
+  border: 1px solid var(--rose);
+  border-radius: 20px;
+  background: var(--paper);
+  box-shadow: 0 12px 28px rgba(104, 75, 85, 0.1);
+}
+
+legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 14px;
+  padding: 0;
+  font: 700 1.6rem/1.2 var(--display);
+}
+
+legend + * { clear: both; }
+
+label { display: block; margin-bottom: 14px; font-weight: 700; }
+
+input:not([type="checkbox"]), select, textarea {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  padding: 11px 12px;
+  border: 1.5px solid #B77C8B;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--plum);
+  font: inherit;
+  font-weight: 400;
+}
+
+textarea { resize: vertical; }
+input[type="range"] { padding: 0; border: 0; accent-color: var(--plum); }
+input[type="checkbox"] { width: 20px; height: 20px; margin: 0 8px 0 0; vertical-align: -4px; accent-color: var(--plum); }
+[aria-invalid="true"] { outline: 3px solid #A3293D; }
+:focus-visible { outline: 3px solid var(--plum); outline-offset: 2px; }
+
+.hint { margin: 0 0 14px; font-size: 0.92rem; }
+
+.item { margin-bottom: 14px; padding: 14px; border-radius: 16px; background: var(--blush); }
+.item h3 { margin: 0 0 10px; font: 700 1.3rem var(--display); }
+
+.thumb {
+  display: block;
+  width: 96px;
+  height: 120px;
+  margin-bottom: 12px;
+  border: 5px solid #fff;
+  border-radius: 8px;
+  object-fit: cover;
+  background: #fff;
+}
+
+button {
+  min-height: 48px;
+  padding: 10px 22px;
+  border: 2px solid var(--plum);
+  border-radius: 999px;
+  background: var(--plum);
+  color: var(--cream);
+  font: 700 1rem "Nunito", system-ui, sans-serif;
+  cursor: pointer;
+}
+
+button.secondary { background: var(--paper); color: var(--plum); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.actions button { flex: 1 1 160px; }
+
+.status { margin: 14px 0; }
+.status:empty { display: none; }
+.status { padding: 12px 16px; border-radius: 14px; background: var(--paper); border: 1.5px solid var(--rose); }
+.status ul { margin: 6px 0 0; padding-left: 20px; }
+
+iframe {
+  display: block;
+  width: 100%;
+  max-width: 390px;
+  height: 680px;
+  margin: 0 auto;
+  border: 8px solid var(--plum);
+  border-radius: 30px;
+  background: var(--blush);
+}
+
+@media (min-width: 600px) {
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+}
+
+@media (min-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr) 390px; align-items: start; }
+  .side { position: sticky; top: 16px; }
+  iframe { height: min(680px, calc(100vh - 170px)); }
+}

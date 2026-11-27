@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Gift Customizer | Just Give May Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="customize.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Create your love story</h1>
+    <p>Fill in the form, preview your gift, then download your settings file. Your photos stay on this device.</p>
+    <p class="load">
+      <label for="import-file">Editing an earlier order? Load its <code>config.js</code></label>
+      <input type="file" id="import-file" accept=".js">
+    </p>
+    <noscript><p>Please turn on JavaScript to use the customizer.</p></noscript>
+  </header>
+
+  <div class="layout">
+    <form id="form" novalidate>
+      <fieldset>
+        <legend>Couple names and date</legend>
+        <div class="row">
+          <label>First name <input data-field="names.first" maxlength="40" required></label>
+          <label>Second name <input data-field="names.second" maxlength="40" required></label>
+        </div>
+        <label>Anniversary date <input type="date" data-field="anniversaryDate" required></label>
+        <label>Date style
+          <select data-field="dateLocale">
+            <option value="en-US">February 14, 2025</option>
+            <option value="en-GB">14 February 2025</option>
+            <option value="ko-KR">2025년 2월 14일</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" data-field="showDaysTogether"> Show the "days of loving you" counter</label>
+        <label>Note inside the envelope <input data-field="envelopeNote" maxlength="30"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Your story</legend>
+        <label>Story (leave an empty line between paragraphs)
+          <textarea data-field="story" data-paragraphs rows="8" required></textarea>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Six photos and captions</legend>
+        <p class="hint">Use JPG or PNG. Upright photos fit best. Large photos are resized for you.</p>
+        <div id="photo-list"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Timeline</legend>
+        <p class="hint">Moments appear from top to bottom.</p>
+        <div id="timeline-fields"></div>
+        <button type="button" class="secondary" id="add-moment">Add a moment</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Love letter</legend>
+        <label>Greeting <input data-field="letter.greeting" maxlength="60"></label>
+        <label>Letter (leave an empty line between paragraphs)
+          <textarea data-field="letter.paragraphs" data-paragraphs rows="10" required></textarea>
+        </label>
+        <div class="row">
+          <label>Sign-off <input data-field="letter.signoff" maxlength="60"></label>
+          <label>Signed by <input data-field="letter.signature" maxlength="40" required></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Final surprise message</legend>
+        <label>Title <input data-field="finalMessage.title" maxlength="60" required></label>
+        <label>Message <textarea data-field="finalMessage.message" rows="5" required></textarea></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Music and effects</legend>
+        <label>Song file name (optional) <input data-field="music.src" id="song-name" placeholder="our-song.mp3"></label>
+        <label>Choose the song to fill in its name <input type="file" id="song-file" accept="audio/*"></label>
+        <p class="hint">The song is not packed into the settings file. Send it along with <code>config.js</code>.</p>
+        <label>Volume <input type="range" data-field="music.volume" data-number min="0" max="1" step="0.1"></label>
+        <label class="check"><input type="checkbox" data-field="music.hideButtonIfEmpty"> Hide the music button when there is no song</label>
+        <label class="check"><input type="checkbox" data-field="floatingHearts"> Floating hearts</label>
+      </fieldset>
+    </form>
+
+    <aside class="side" aria-label="Preview and download">
+      <div class="actions">
+        <button type="button" class="secondary" id="preview-button">Preview gift</button>
+        <button type="button" id="download-button">Download config.js</button>
+      </div>
+      <div id="status" class="status" role="status"></div>
+      <iframe id="preview" title="Gift preview" hidden></iframe>
+    </aside>
+  </div>
+
+  <!-- Current settings fill the form when the page opens -->
+  <script src="config.js"></script>
+  <script src="customize.js"></script>
+</body>
+</html>

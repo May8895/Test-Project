@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- SEO metadata. Search engines and link previews read this file directly,
+       so edit these lines here (they are not part of config.js). -->
+  <title>Our Little Love Story | Just Give May Studio</title>
+  <meta name="description" content="Our Little Love Story is a romantic, interactive anniversary mini website with photos, a timeline, a love letter and a hidden message. By Just Give May Studio.">
+  <meta name="author" content="Just Give May Studio">
+  <meta name="theme-color" content="#FCE8EC">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Just Give May Studio">
+  <meta property="og:title" content="Our Little Love Story">
+  <meta property="og:description" content="A little surprise, just for you.">
+  <meta name="twitter:card" content="summary">
+
+  <!-- Heart favicon, embedded so no image file is needed -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23B77C8B' d='M12 21C5 15.5 2 12 2 8.3 2 5.4 4.3 3 7.2 3c1.9 0 3.7 1 4.8 2.7C13.1 4 14.9 3 16.8 3 19.7 3 22 5.4 22 8.3c0 3.7-3 7.2-10 12.7z'/%3E%3C/svg%3E">
+
+  <!-- Free Google Fonts. If offline, the fallback fonts in style.css are used. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Great+Vibes&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Shared decorative shapes, reused throughout the page -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <symbol id="heart" viewBox="0 0 24 24">
+      <path d="M12 21C5 15.5 2 12 2 8.3 2 5.4 4.3 3 7.2 3c1.9 0 3.7 1 4.8 2.7C13.1 4 14.9 3 16.8 3 19.7 3 22 5.4 22 8.3c0 3.7-3 7.2-10 12.7z"/>
+    </symbol>
+    <symbol id="sparkle" viewBox="0 0 24 24">
+      <path d="M12 0C13.2 7.200 16.8 10.800 24 12 16.8 13.200 13.2 16.800 12 24 10.800 16.800 7.2 13.200 0 12 7.2 10.800 10.800 7.200 12 0z"/>
+    </symbol>
+    <symbol id="blossom" viewBox="0 0 48 48">
+      <g fill="#E9B9C5">
+        <circle cx="24" cy="12" r="10"/><circle cx="35.4" cy="20.3" r="10"/><circle cx="31" cy="33.7" r="10"/>
+        <circle cx="17" cy="33.7" r="10"/><circle cx="12.6" cy="20.3" r="10"/>
+      </g>
+      <circle cx="24" cy="24" r="7" fill="#FFF4E8"/>
+      <circle cx="24" cy="24" r="3" fill="#B77C8B"/>
+    </symbol>
+    <symbol id="bow" viewBox="0 0 120 80">
+      <path fill="#B77C8B" d="M54 40 36 76l-3-13-13 3 22-31zM66 40l18 36 3-13 13 3-22-31z"/>
+      <path fill="#E9B9C5" stroke="#B77C8B" stroke-width="3" stroke-linejoin="round" d="M58 32C40 8 12 2 8 18s8 36 50 22zM62 32c18-24 46-30 50-14s-8 36-50 22z"/>
+      <rect x="49" y="25" width="22" height="24" rx="9" fill="#B77C8B"/>
+    </symbol>
+  </svg>
+
+  <!-- Decorative floating hearts, created by script.js -->
+  <div class="hearts" id="hearts" aria-hidden="true"></div>
+
+  <noscript>
+    <p class="noscript">Please turn on JavaScript to open your surprise.</p>
+  </noscript>
+
+  <!-- 1. Welcome screen -->
+  <section class="welcome" id="welcome" aria-labelledby="welcome-title">
+    <svg class="deco welcome__flower welcome__flower--one" aria-hidden="true" focusable="false"><use href="#blossom"/></svg>
+    <svg class="deco welcome__flower welcome__flower--two" aria-hidden="true" focusable="false"><use href="#blossom"/></svg>
+
+    <div class="welcome__inner">
+      <h1 class="welcome__title" id="welcome-title">A little surprise, just for you...</h1>
+
+      <div class="envelope" aria-hidden="true">
+        <svg class="deco sparkle envelope__sparkle envelope__sparkle--one" aria-hidden="true" focusable="false"><use href="#sparkle"/></svg>
+        <svg class="deco sparkle envelope__sparkle envelope__sparkle--two" aria-hidden="true" focusable="false"><use href="#sparkle"/></svg>
+        <svg class="deco sparkle envelope__sparkle envelope__sparkle--three" aria-hidden="true" focusable="false"><use href="#sparkle"/></svg>
+        <div class="envelope__back"></div>
+        <div class="envelope__card">
+          <svg class="icon"><use href="#heart"/></svg>
+          <span data-text="envelopeNote">For you</span>
+        </div>
+        <div class="envelope__front"></div>
+        <div class="envelope__flap"></div>
+        <div class="envelope__seal"><svg class="icon"><use href="#heart"/></svg></div>
+      </div>
+
+      <button type="button" class="button" id="open-button">Open Your Surprise</button>
+      <p class="studio">Just Give May Studio</p>
+    </div>
+  </section>
+
+  <!-- Music toggle: starts off, never autoplays -->
+  <button type="button" class="floating-button music" id="music-button" aria-pressed="false" hidden>
+    <span class="music__note" aria-hidden="true">&#9834;</span>
+    <span id="music-label">Music off</span>
+  </button>
+  <audio id="audio" preload="none" loop></audio>
+
+  <main id="main">
+
+    <!-- 2. Anniversary hero -->
+    <section class="section hero" id="anniversary" aria-labelledby="anniversary-title">
+      <div class="card hero__card">
+        <svg class="deco hero__bow" aria-hidden="true" focusable="false"><use href="#bow"/></svg>
+        <svg class="deco sparkle hero__sparkle hero__sparkle--one" aria-hidden="true" focusable="false"><use href="#sparkle"/></svg>
+        <svg class="deco sparkle hero__sparkle hero__sparkle--two" aria-hidden="true" focusable="false"><use href="#sparkle"/></svg>
+        <svg class="deco hero__flower hero__flower--left" aria-hidden="true" focusable="false"><use href="#blossom"/></svg>
+        <svg class="deco hero__flower hero__flower--right" aria-hidden="true" focusable="false"><use href="#blossom"/></svg>
+
+        <h2 class="hero__title" id="anniversary-title" tabindex="-1">Happy Anniversary, My Love</h2>
+
+        <p class="hero__names">
+          <span data-text="names.first"></span>
+          <svg class="icon hero__heart" role="img" aria-label="and"><use href="#heart"/></svg>
+          <span data-text="names.second"></span>
+        </p>
+
+        <p class="hero__date"><time id="anniversary-date"></time></p>
+        <p class="hero__days" id="days-together" hidden></p>
+
+        <a class="button button--soft" href="#story">Read our story</a>
+      </div>
+    </section>
+
+    <!-- 3. Our story -->
+    <section class="section" id="story" aria-labelledby="story-title">
+      <h2 class="section__title" id="story-title">Our story</h2>
+      <div class="card story">
+        <svg class="icon story__heart" aria-hidden="true" focusable="false"><use href="#heart"/></svg>
+        <div id="story-text"></div>
+      </div>
+    </section>
+
+    <!-- 4. Memory gallery -->
+    <section class="section section--wide" id="memories" aria-labelledby="memories-title">
+      <h2 class="section__title" id="memories-title">Our favorite memories</h2>
+      <ul class="gallery" id="gallery"></ul>
+    </section>
+
+    <!-- 5. Timeline -->
+    <section class="section" id="timeline" aria-labelledby="timeline-title">
+      <h2 class="section__title" id="timeline-title">How we got here</h2>
+      <ol class="timeline" id="timeline-list"></ol>
+    </section>
+
+    <!-- 6. Letter -->
+    <section class="section" id="letter" aria-labelledby="letter-title">
+      <h2 class="section__title" id="letter-title">A letter for you</h2>
+      <article class="letter">
+        <span class="tape tape--center" aria-hidden="true"></span>
+        <span class="stamp" aria-hidden="true"><svg class="icon" focusable="false"><use href="#heart"/></svg></span>
+        <svg class="deco letter__flower" aria-hidden="true" focusable="false"><use href="#blossom"/></svg>
+        <p class="letter__greeting" data-text="letter.greeting"></p>
+        <div id="letter-body"></div>
+        <p class="letter__signoff" data-text="letter.signoff"></p>
+        <p class="letter__signature" data-text="letter.signature"></p>
+      </article>
+    </section>
+
+    <!-- 7. Final surprise -->
+    <section class="section final" id="surprise" aria-labelledby="surprise-title">
+      <h2 class="section__title" id="surprise-title">One last thing</h2>
+      <button type="button" class="button" id="reveal-button" aria-expanded="false" aria-controls="secret">
+        Reveal my final surprise
+      </button>
+
+      <div aria-live="polite">
+        <div class="card secret" id="secret" hidden>
+          <svg class="icon secret__heart" aria-hidden="true"><use href="#heart"/></svg>
+          <p class="secret__title" id="secret-title"></p>
+          <p class="secret__message" id="secret-message"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer">
+    <svg class="deco footer__bow" aria-hidden="true" focusable="false"><use href="#bow"/></svg>
+    <p>Our Little Love Story</p>
+    <p class="studio">Made with love by Just Give May Studio</p>
+  </footer>
+
+  <button type="button" class="floating-button to-top" id="top-button" aria-label="Back to top" hidden>
+    <span aria-hidden="true">&#8593;</span>
+  </button>
+
+  <!-- Short status messages (for example, if a song cannot play) -->
+  <p class="toast" id="toast" role="status"></p>
+
+  <!-- Customer content first, then the website features -->
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
